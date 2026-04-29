@@ -1,1 +1,464 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy e Diritto Digitale</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --blue: #00d4ff;
+            --yellow: #ffd60a;
+            --pink: #ff006e;
+            --dark: #0a0e1a;
+            --dark2: #111827;
+            --text: #c8d0de;
+            --text-dim: #6b7585;
+        }
 
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: var(--dark);
+            color: white;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        /* PROGRESS BAR */
+        #progress-bar {
+            position: fixed;
+            top: 0; left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--blue), var(--yellow));
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1000;
+        }
+
+        /* SLIDES */
+        .slide {
+            display: none;
+            position: absolute;
+            inset: 0;
+            padding: 60px 80px 120px;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .slide.active { 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* TITLE SLIDE */
+        .slide-title {
+            flex-direction: column;
+            text-align: center;
+            background: radial-gradient(ellipse at 60% 30%, rgba(0,212,255,0.1) 0%, transparent 60%),
+                        radial-gradient(ellipse at 20% 80%, rgba(255,0,110,0.08) 0%, transparent 50%),
+                        var(--dark);
+        }
+
+        .slide-title .tag {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.75rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            margin-bottom: 28px;
+            border: 1px solid rgba(255,255,255,0.1);
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 30px;
+        }
+
+        .slide-title h1 {
+            font-size: 4.5rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, var(--blue) 0%, #fff 50%, var(--yellow) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .slide-title .sub {
+            font-size: 1.2rem;
+            color: var(--text-dim);
+            margin-bottom: 60px;
+        }
+
+        .icons-row { display: flex; gap: 32px; justify-content: center; }
+
+        .icon-pill {
+            display: flex; align-items: center; gap: 12px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 14px 24px;
+            border-radius: 50px;
+            color: var(--text);
+        }
+        .icon-pill.blue i { color: var(--blue); }
+        .icon-pill.yellow i { color: var(--yellow); }
+        .icon-pill.pink i { color: var(--pink); }
+
+        /* CONTENT LAYOUT */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 60px;
+            align-items: center;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .content-grid.reverse { direction: rtl; }
+        .content-grid.reverse > * { direction: ltr; }
+
+        /* TEXT SIDE */
+        .text-side h2 {
+            font-size: 2.5rem;
+            color: var(--blue);
+            margin-bottom: 20px;
+        }
+
+        .text-side p {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: var(--text);
+            margin-bottom: 20px;
+        }
+
+        .text-side h3 {
+            font-size: 0.9rem;
+            color: var(--yellow);
+            margin: 25px 0 15px;
+            text-transform: uppercase;
+            font-family: 'DM Mono', monospace;
+        }
+
+        .text-side ul { list-style: none; }
+        .text-side li {
+            margin: 12px 0;
+            padding-left: 25px;
+            position: relative;
+            color: #a8b4c4;
+        }
+        .text-side li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--blue);
+            font-weight: bold;
+        }
+
+        em { color: var(--yellow); font-style: normal; font-weight: 600; }
+
+        .note {
+            margin-top: 25px;
+            padding: 15px;
+            background: rgba(255,214,10,0.08);
+            border-left: 4px solid var(--yellow);
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .metric {
+            background: rgba(0,212,255,0.06);
+            border: 1px solid rgba(0,212,255,0.15);
+            padding: 15px;
+            border-radius: 12px;
+        }
+
+        .metric strong { display: block; color: var(--blue); font-size: 0.8rem; margin-bottom: 5px; font-family: 'DM Mono', monospace; }
+        .metric span { font-size: 0.9rem; color: #7a8898; }
+
+        /* IMAGE SIDE */
+        .img-side { position: relative; }
+        .img-side img {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+            border-radius: 20px;
+            border: 1px solid rgba(0,212,255,0.2);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            display: block;
+            background: var(--dark2); /* Colore di sfondo se l'immagine non carica */
+        }
+
+        .img-caption {
+            position: absolute;
+            bottom: 15px; left: 15px; right: 15px;
+            background: rgba(10,14,26,0.8);
+            backdrop-filter: blur(10px);
+            padding: 10px 15px;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            font-family: 'DM Mono', monospace;
+        }
+
+        /* END SLIDE */
+        .slide-end { flex-direction: column; text-align: center; }
+        .slide-end h2 { font-size: 3.5rem; color: var(--blue); margin-bottom: 30px; }
+        .badge {
+            padding: 15px 30px;
+            border-radius: 50px;
+            margin: 10px;
+            display: inline-block;
+            font-weight: 600;
+        }
+        .badge.b1 { background: var(--blue); color: #000; }
+        .badge.b2 { background: var(--pink); color: #fff; }
+        .badge.b3 { background: var(--yellow); color: #000; }
+
+        /* NAVIGATION */
+        .nav {
+            position: fixed;
+            bottom: 40px; left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            background: rgba(10,14,26,0.9);
+            backdrop-filter: blur(15px);
+            padding: 12px 30px;
+            border-radius: 60px;
+            border: 1px solid rgba(255,255,255,0.1);
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: 1px solid var(--blue);
+            color: var(--blue);
+            padding: 10px 25px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav-btn:hover { background: var(--blue); color: #000; }
+
+        .dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(0,212,255,0.2); cursor: pointer; transition: 0.3s; }
+        .dot.active { background: var(--blue); transform: scale(1.5); }
+
+        @media (max-width: 1000px) {
+            .content-grid { grid-template-columns: 1fr; }
+            .img-side img { height: 250px; }
+            .slide { padding: 40px 20px 120px; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<div class="slide slide-title active">
+    <div class="tag">Educazione Civica — Capitolo 5</div>
+    <h1>Privacy &amp;<br>Diritto Digitale</h1>
+    <p class="sub">GDPR • Diritto all'Oblio • Data Breach</p>
+    <div class="icons-row">
+        <div class="icon-pill blue"><i class="fas fa-shield-alt"></i> Protezione Dati</div>
+        <div class="icon-pill yellow"><i class="fas fa-scale-balanced"></i> Diritti Digitali</div>
+        <div class="icon-pill pink"><i class="fas fa-lock"></i> Sicurezza</div>
+    </div>
+</div>
+
+<div class="slide">
+    <div class="content-grid">
+        <div class="text-side">
+            <h2>Il GDPR</h2>
+            <p>Il <em>General Data Protection Regulation</em> è il regolamento europeo per la protezione dei dati personali, entrato in vigore nel 2018.</p>
+            <h3>Caratteristiche</h3>
+            <ul>
+                <li>Applicazione globale per chi tratta dati UE</li>
+                <li>Forza vincolante in tutti gli stati membri</li>
+                <li>Sanzioni fino al 4% del fatturato globale</li>
+            </ul>
+            <div class="metrics">
+                <div class="metric"><strong>Data</strong><span>25 Maggio 2018</span></div>
+                <div class="metric"><strong>Sanzione</strong><span>Fino a €20M</span></div>
+            </div>
+        </div>
+        <div class="img-side">
+            <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?q=80&w=800" alt="GDPR">
+            <div class="img-caption">📋 Regolamento UE 2016/679</div>
+        </div>
+    </div>
+</div>
+
+<div class="slide">
+    <div class="content-grid reverse">
+        <div class="text-side">
+            <h2>I 7 Principi</h2>
+            <ul>
+                <li><em>Trasparenza:</em> trattamento chiaro</li>
+                <li><em>Minimizzazione:</em> solo i dati necessari</li>
+                <li><em>Accuratezza:</em> dati sempre corretti</li>
+                <li><em>Integrità:</em> protezione dagli hacker</li>
+                <li><em>Responsabilità:</em> dimostrare la conformità</li>
+            </ul>
+            <div class="note">💡 <strong>Privacy by Design:</strong> protezione integrata fin dall'inizio.</div>
+        </div>
+        <div class="img-side">
+            <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=800" alt="Sicurezza">
+            <div class="img-caption">🔒 Architettura della Sicurezza</div>
+        </div>
+    </div>
+</div>
+
+<div class="slide">
+    <div class="content-grid">
+        <div class="text-side">
+            <h2>Diritto all'Oblio</h2>
+            <p>Permette ai cittadini di richiedere la <em>cancellazione completa</em> dei propri dati quando non più necessari.</p>
+            <h3>Casi di applicazione</h3>
+            <ul>
+                <li>Ritiro del consenso</li>
+                <li>Dati trattati in modo illegittimo</li>
+                <li>Obbligo legale di cancellazione</li>
+            </ul>
+        </div>
+        <div class="img-side">
+            <img src="https://images.unsplash.com/photo-1504439468489-c8920d796a29?q=80&w=800" alt="Oblio">
+            <div class="img-caption">🗑️ Art. 17 GDPR — Diritto alla cancellazione</div>
+        </div>
+    </div>
+</div>
+
+<div class="slide">
+    <div class="content-grid reverse">
+        <div class="text-side">
+            <h2>Strategie Dati</h2>
+            <h3>Hard Delete</h3>
+            <p>Cancellazione fisica e <em>irreversibile</em>.</p>
+            <h3>Soft Delete</h3>
+            <p>Dati marcati come rimossi ma recuperabili.</p>
+            <h3>Anonimizzazione</h3>
+            <p>I dati non sono più riconducibili a una persona.</p>
+        </div>
+        <div class="img-side">
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=800" alt="Data Center">
+        </div>
+    </div>
+</div>
+
+<div class="slide">
+    <div class="content-grid">
+        <div class="text-side">
+            <h2>Data Breach</h2>
+            <p>Una <em>violazione della sicurezza</em> che comporta la perdita o l'accesso non autorizzato ai dati.</p>
+            <h3>Cosa compromette:</h3>
+            <ul>
+                <li><em>Riservatezza</em></li>
+                <li><em>Integrità</em></li>
+                <li><em>Disponibilità</em></li>
+            </ul>
+        </div>
+        <div class="img-side">
+            <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=800" alt="Hack">
+            <div class="img-caption">⚡ Violazione dei sistemi</div>
+        </div>
+    </div>
+</div>
+
+<div class="slide">
+    <div class="content-grid reverse">
+        <div class="text-side">
+            <h2>Obblighi Post-Breach</h2>
+            <h3>Notifica (72 ore)</h3>
+            <p>L'azienda deve avvisare il Garante entro <em>72 ore</em> dal rilevamento del problema.</p>
+            <h3>Comunicazione</h3>
+            <p>Se il rischio è alto, bisogna avvisare subito gli utenti coinvolti.</p>
+        </div>
+        <div class="img-side">
+            <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?q=80&w=800" alt="Legge">
+        </div>
+    </div>
+</div>
+
+<div class="slide">
+    <div class="content-grid">
+        <div class="text-side">
+            <h2>Sanzioni</h2>
+            <div class="metric"><strong>Violazioni Minori</strong><span>Fino a €10M o 2% fatturato</span></div>
+            <div class="metric"><strong>Violazioni Gravi</strong><span>Fino a €20M o 4% fatturato</span></div>
+            <p style="margin-top:20px">Oltre alle multe, l'azienda subisce un enorme <em>danno di immagine</em>.</p>
+        </div>
+        <div class="img-side">
+            <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=800" alt="Giustizia">
+        </div>
+    </div>
+</div>
+
+<div class="slide slide-end">
+    <h2>La Privacy è un Diritto</h2>
+    <p>Conosci i tuoi diritti per proteggere la tua identità digitale.</p>
+    <div style="margin-top:40px">
+        <div class="badge b1">PROTEGGI</div>
+        <div class="badge b2">CONOSCI</div>
+        <div class="badge b3">RISPETTA</div>
+    </div>
+</div>
+
+<nav class="nav">
+    <button class="nav-btn" onclick="prev()">Indietro</button>
+    <div id="dots" style="display:flex; gap:10px"></div>
+    <button class="nav-btn" onclick="next()">Avanti</button>
+</nav>
+
+<script>
+    const slides = document.querySelectorAll('.slide');
+    const dotsContainer = document.getElementById('dots');
+    const bar = document.getElementById('progress-bar');
+    let current = 0;
+
+    // Crea pallini
+    slides.forEach((_, i) => {
+        const dot = document.createElement('div');
+        dot.className = 'dot' + (i === 0 ? ' active' : '');
+        dot.onclick = () => showSlide(i);
+        dotsContainer.appendChild(dot);
+    });
+
+    function showSlide(n) {
+        slides[current].classList.remove('active');
+        dotsContainer.children[current].classList.remove('active');
+        
+        current = (n + slides.length) % slides.length;
+        
+        slides[current].classList.add('active');
+        dotsContainer.children[current].classList.add('active');
+        
+        // Update progress bar
+        bar.style.width = ((current + 1) / slides.length * 100) + '%';
+    }
+
+    function next() { showSlide(current + 1); }
+    function prev() { showSlide(current - 1); }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === "ArrowRight") next();
+        if (e.key === "ArrowLeft") prev();
+    });
+</script>
+
+</body>
+</html>
