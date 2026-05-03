@@ -171,6 +171,26 @@
             font-size: 0.9rem;
         }
 
+        .key-point {
+            margin: 15px 0;
+            padding: 12px 18px;
+            background: rgba(0,212,255,0.1);
+            border-left: 3px solid var(--blue);
+            border-radius: 0 8px 8px 0;
+            font-size: 0.95rem;
+            color: var(--text);
+        }
+
+        .warning {
+            background: rgba(255,0,110,0.1);
+            border-left-color: var(--pink);
+        }
+
+        .success {
+            background: rgba(255,214,10,0.1);
+            border-left-color: var(--yellow);
+        }
+
         .metrics {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -198,7 +218,7 @@
             border: 1px solid rgba(0,212,255,0.2);
             box-shadow: 0 20px 50px rgba(0,0,0,0.5);
             display: block;
-            background: var(--dark2); /* Colore di sfondo se l'immagine non carica */
+            background: var(--dark2);
         }
 
         .img-caption {
@@ -216,6 +236,8 @@
         /* END SLIDE */
         .slide-end { flex-direction: column; text-align: center; }
         .slide-end h2 { font-size: 3.5rem; color: var(--blue); margin-bottom: 30px; }
+        .slide-end p { font-size: 1.1rem; color: var(--text); max-width: 600px; margin: 0 auto 30px; }
+        
         .badge {
             padding: 15px 30px;
             border-radius: 50px;
@@ -270,6 +292,7 @@
 
 <div id="progress-bar"></div>
 
+<!-- SLIDE 0: TITLE -->
 <div class="slide slide-title active">
     <div class="tag">Educazione Civica — Capitolo 5</div>
     <h1>Privacy &amp;<br>Diritto Digitale</h1>
@@ -281,21 +304,28 @@
     </div>
 </div>
 
+<!-- SLIDE 1: GDPR -->
 <div class="slide">
     <div class="content-grid">
         <div class="text-side">
             <h2>Il GDPR</h2>
             <p>Il <em>General Data Protection Regulation</em> è il regolamento europeo per la protezione dei dati personali, entrato in vigore nel 2018.</p>
+            
+            <div class="key-point">
+                <strong>💡 Concetto fondamentale:</strong><br>
+                I dati non sono dell'azienda → sono dell'utente
+            </div>
+            <div class="key-point success">
+                <strong>✅ Regola d'oro:</strong><br>
+                Uso solo con consenso + scopo specifico
+            </div>
+            
             <h3>Caratteristiche</h3>
             <ul>
                 <li>Applicazione globale per chi tratta dati UE</li>
                 <li>Forza vincolante in tutti gli stati membri</li>
                 <li>Sanzioni fino al 4% del fatturato globale</li>
             </ul>
-            <div class="metrics">
-                <div class="metric"><strong>Data</strong><span>25 Maggio 2018</span></div>
-                <div class="metric"><strong>Sanzione</strong><span>Fino a €20M</span></div>
-            </div>
         </div>
         <div class="img-side">
             <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?q=80&w=800" alt="GDPR">
@@ -304,18 +334,22 @@
     </div>
 </div>
 
+<!-- SLIDE 2: PRINCIPI -->
 <div class="slide">
     <div class="content-grid reverse">
         <div class="text-side">
             <h2>I 7 Principi</h2>
+            <p style="margin-bottom:15px;color:var(--text-dim)">Quando progetto un database, devo seguire questi principi:</p>
             <ul>
-                <li><em>Trasparenza:</em> trattamento chiaro</li>
-                <li><em>Minimizzazione:</em> solo i dati necessari</li>
-                <li><em>Accuratezza:</em> dati sempre corretti</li>
-                <li><em>Integrità:</em> protezione dagli hacker</li>
-                <li><em>Responsabilità:</em> dimostrare la conformità</li>
+                <li><em>Minimizzazione:</em> salvo solo i dati necessari</li>
+                <li><em>Limitazione:</em> non li tengo per sempre</li>
+                <li><em>Privacy by Design:</em> sicurezza fin dalla progettazione (es: password cifrate)</li>
+                <li><em>Privacy by Default:</em> impostazioni già sicure (no caselle pre-spuntate)</li>
             </ul>
-            <div class="note">💡 <strong>Privacy by Design:</strong> protezione integrata fin dall'inizio.</div>
+            <div class="note warning">
+                💡 <strong>Esempio pratico:</strong><br>
+                Un'app torcia NON può chiedere GPS o età → violazione della minimizzazione!
+            </div>
         </div>
         <div class="img-side">
             <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=800" alt="Sicurezza">
@@ -324,17 +358,24 @@
     </div>
 </div>
 
+<!-- SLIDE 3: DIRITTO ALL'OBLIO -->
 <div class="slide">
     <div class="content-grid">
         <div class="text-side">
             <h2>Diritto all'Oblio</h2>
             <p>Permette ai cittadini di richiedere la <em>cancellazione completa</em> dei propri dati quando non più necessari.</p>
+            
             <h3>Casi di applicazione</h3>
             <ul>
                 <li>Ritiro del consenso</li>
                 <li>Dati trattati in modo illegittimo</li>
                 <li>Obbligo legale di cancellazione</li>
             </ul>
+            
+            <div class="key-point warning">
+                ⚠️ <strong>Problema tecnico reale:</strong><br>
+                Eliminare un utente può "rompere" il database se ci sono dati collegati (ordini, fatture, log)
+            </div>
         </div>
         <div class="img-side">
             <img src="https://images.unsplash.com/photo-1504439468489-c8920d796a29?q=80&w=800" alt="Oblio">
@@ -343,85 +384,133 @@
     </div>
 </div>
 
+<!-- SLIDE 4: STRATEGIE DATI (KEY SLIDE) -->
 <div class="slide">
     <div class="content-grid reverse">
         <div class="text-side">
             <h2>Strategie Dati</h2>
-            <h3>Hard Delete</h3>
-            <p>Cancellazione fisica e <em>irreversibile</em>.</p>
-            <h3>Soft Delete</h3>
-            <p>Dati marcati come rimossi ma recuperabili.</p>
-            <h3>Anonimizzazione</h3>
-            <p>I dati non sono più riconducibili a una persona.</p>
+            <p style="margin-bottom:20px;color:var(--text-dim)">Come gestire la cancellazione nei database reali:</p>
+            
+            <h3>🔴 Hard Delete</h3>
+            <p>Cancellazione fisica e <em>irreversibile</em>. <strong>Pericoloso ❌</strong></p>
+            
+            <h3>🟡 Soft Delete</h3>
+            <p>Dati marcati come "eliminato" ma recuperabili dal sistema.</p>
+            
+            <h3>🟢 Anonimizzazione</h3>
+            <p>I dati personali vengono rimossi, ma i record restano per fini statistici/legali.</p>
+            
+            <div class="key-point success">
+                💡 <strong>Esempio reale:</strong><br>
+                Se cancello un cliente, perdo anche le fatture → illegale!<br>
+                <strong>Soluzione:</strong> rendo il cliente "anonimo" ma tengo le fatture.
+            </div>
+            <p style="margin-top:15px;font-size:0.9rem;color:var(--yellow)"><em>→ Soluzione reale usata nelle aziende</em></p>
         </div>
         <div class="img-side">
             <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=800" alt="Data Center">
+            <div class="img-caption">⚙️ Gestione intelligente dei dati</div>
         </div>
     </div>
 </div>
 
+<!-- SLIDE 5: DATA BREACH -->
 <div class="slide">
     <div class="content-grid">
         <div class="text-side">
             <h2>Data Breach</h2>
-            <p>Una <em>violazione della sicurezza</em> che comporta la perdita o l'accesso non autorizzato ai dati.</p>
+            <p>Una <em>violazione della sicurezza</em> che comporta la perdita, accesso non autorizzato o modifica dei dati.</p>
+            
+            <div class="key-point warning">
+                ⚡ <strong>Non è solo attacco hacker!</strong><br>
+                Anche perdere una chiavetta USB, inviare una mail all'indirizzo sbagliato o lasciare un database pubblico è un Data Breach.
+            </div>
+            
             <h3>Cosa compromette:</h3>
             <ul>
-                <li><em>Riservatezza</em></li>
-                <li><em>Integrità</em></li>
-                <li><em>Disponibilità</em></li>
+                <li><em>Riservatezza</em> → i dati finiscono in mani sbagliate</li>
+                <li><em>Integrità</em> → i dati vengono modificati</li>
+                <li><em>Disponibilità</em> → i dati non sono più accessibili</li>
             </ul>
         </div>
         <div class="img-side">
             <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=800" alt="Hack">
-            <div class="img-caption">⚡ Violazione dei sistemi</div>
+            <div class="img-caption">🚨 Violazione dei sistemi</div>
         </div>
     </div>
 </div>
 
+<!-- SLIDE 6: OBBLIGHI -->
 <div class="slide">
     <div class="content-grid reverse">
         <div class="text-side">
             <h2>Obblighi Post-Breach</h2>
-            <h3>Notifica (72 ore)</h3>
-            <p>L'azienda deve avvisare il Garante entro <em>72 ore</em> dal rilevamento del problema.</p>
-            <h3>Comunicazione</h3>
-            <p>Se il rischio è alto, bisogna avvisare subito gli utenti coinvolti.</p>
+            
+            <h3>🕐 Notifica entro 72 ore</h3>
+            <p>L'azienda deve avvisare il Garante della Privacy entro <em>72 ore</em> dal rilevamento del problema.</p>
+            
+            <h3>📢 Comunicazione agli utenti</h3>
+            <p>Se il rischio per i diritti delle persone è alto, bisogna avvisare subito gli utenti coinvolti.</p>
+            
+            <div class="key-point success">
+                💡 <strong>Esempio pratico:</strong><br>
+                Password rubate? → Devi dirlo agli utenti e consigliare il cambio immediato.
+            </div>
         </div>
         <div class="img-side">
             <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?q=80&w=800" alt="Legge">
+            <div class="img-caption">⚖️ Compliance e trasparenza</div>
         </div>
     </div>
 </div>
 
+<!-- SLIDE 7: SANZIONI -->
 <div class="slide">
     <div class="content-grid">
         <div class="text-side">
             <h2>Sanzioni</h2>
-            <div class="metric"><strong>Violazioni Minori</strong><span>Fino a €10M o 2% fatturato</span></div>
-            <div class="metric"><strong>Violazioni Gravi</strong><span>Fino a €20M o 4% fatturato</span></div>
-            <p style="margin-top:20px">Oltre alle multe, l'azienda subisce un enorme <em>danno di immagine</em>.</p>
+            
+            <div class="metrics">
+                <div class="metric">
+                    <strong>Violazioni Minori</strong>
+                    <span>Fino a €10M o 2% fatturato</span>
+                </div>
+                <div class="metric">
+                    <strong>Violazioni Gravi</strong>
+                    <span>Fino a €20M o 4% fatturato</span>
+                </div>
+            </div>
+            
+            <p style="margin-top:25px">Oltre alle multe, l'azienda subisce un enorme <em>danno di immagine</em> e perdita di fiducia.</p>
+            
+            <div class="key-point warning" style="margin-top:20px;font-size:1.05rem">
+                🔐 <strong>La sicurezza oggi non è opzionale: è obbligatoria.</strong>
+            </div>
         </div>
         <div class="img-side">
             <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=800" alt="Giustizia">
+            <div class="img-caption">⚖️ Responsabilità legale</div>
         </div>
     </div>
 </div>
 
+<!-- SLIDE FINALE -->
 <div class="slide slide-end">
     <h2>La Privacy è un Diritto</h2>
-    <p>Conosci i tuoi diritti per proteggere la tua identità digitale.</p>
+    <p>Oggi l'informatica non significa solo far funzionare un programma,<br>ma farlo in modo <strong>sicuro</strong> e rispettando i <strong>diritti delle persone</strong>.</p>
     <div style="margin-top:40px">
         <div class="badge b1">PROTEGGI</div>
         <div class="badge b2">CONOSCI</div>
         <div class="badge b3">RISPETTA</div>
     </div>
+    <p style="margin-top:50px;font-size:0.9rem;color:var(--text-dim)">Conosci i tuoi diritti per proteggere la tua identità digitale.</p>
 </div>
 
+<!-- NAVIGATION -->
 <nav class="nav">
-    <button class="nav-btn" onclick="prev()">Indietro</button>
+    <button class="nav-btn" onclick="prev()"><i class="fas fa-arrow-left"></i> Indietro</button>
     <div id="dots" style="display:flex; gap:10px"></div>
-    <button class="nav-btn" onclick="next()">Avanti</button>
+    <button class="nav-btn" onclick="next()">Avanti <i class="fas fa-arrow-right"></i></button>
 </nav>
 
 <script>
@@ -430,11 +519,12 @@
     const bar = document.getElementById('progress-bar');
     let current = 0;
 
-    // Crea pallini
+    // Crea pallini di navigazione
     slides.forEach((_, i) => {
         const dot = document.createElement('div');
         dot.className = 'dot' + (i === 0 ? ' active' : '');
         dot.onclick = () => showSlide(i);
+        dot.title = 'Vai alla slide ' + (i+1);
         dotsContainer.appendChild(dot);
     });
 
@@ -447,17 +537,27 @@
         slides[current].classList.add('active');
         dotsContainer.children[current].classList.add('active');
         
-        // Update progress bar
+        // Aggiorna barra di progresso con animazione fluida
         bar.style.width = ((current + 1) / slides.length * 100) + '%';
     }
 
     function next() { showSlide(current + 1); }
     function prev() { showSlide(current - 1); }
 
+    // Navigazione con tastiera
     document.addEventListener('keydown', (e) => {
-        if (e.key === "ArrowRight") next();
-        if (e.key === "ArrowLeft") prev();
+        if (e.key === "ArrowRight" || e.key === " ") { 
+            e.preventDefault(); 
+            next(); 
+        }
+        if (e.key === "ArrowLeft") { 
+            e.preventDefault(); 
+            prev(); 
+        }
     });
+
+    // Inizializza barra di progresso
+    bar.style.width = '11.1%';
 </script>
 
 </body>
